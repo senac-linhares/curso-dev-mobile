@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UC3 · Situação de Aprendizagem — Recarga de Vale-Transporte | Desenvolvedor Mobile – Senac</title>
+<meta name="description" content="Situação de aprendizagem da UC3 do curso Desenvolvedor Mobile (Senac): recriar em Flutter, com arquitetura MVC, um aplicativo de recarga de cartão de vale-transporte com 6 telas e requisitos detalhados, a partir de wireframes de alta fidelidade.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+:root{
+  --vermelho:#b3261e; --vermelho-claro:#fdecea;
+  --fundo2:#f6f8fa;
+  --mono:"SF Mono",Consolas,"Liberation Mono",Menlo,monospace;
+}
+main.pag{max-width:900px}
+.capa{background:linear-gradient(135deg,var(--azul-esc),var(--azul) 55%,#0b6ab0);color:#fff;border-radius:14px;padding:34px 32px;margin:4px 0 28px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.capa .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:4px 11px;border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase}
+.capa .nome{color:#fff;margin:14px 0 10px;font-size:30px;line-height:1.2;font-weight:700}
+.capa p{color:rgba(255,255,255,.92);margin:0;max-width:62ch}
+.capa .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.capa .meta div{background:rgba(255,255,255,.12);border-radius:8px;padding:9px 14px;font-size:13px}
+.capa .meta b{display:block;font-size:16px;font-weight:700}
+
+main.pag h2{font-size:22px;margin:42px 0 12px;padding-top:10px;border-top:3px solid var(--azul);color:var(--tinta)}
+main.pag h3{font-size:17px;margin:22px 0 8px;color:var(--azul-esc)}
+main.pag p{margin:0 0 14px;color:var(--tinta2)}
+main.pag p strong, main.pag li strong{color:var(--tinta)}
+
+.box{border-radius:10px;padding:16px 18px 16px 20px;margin:18px 0;border-left:4px solid;font-size:15.5px}
+.box .rot{display:block;font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;margin-bottom:5px}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+.dica{background:var(--azul-claro);border-color:var(--azul)} .dica .rot{color:var(--azul)}
+.pratica{background:var(--verde-claro);border-color:var(--verde)} .pratica .rot{color:var(--verde)}
+.docente{background:var(--roxo-claro);border-color:var(--roxo)} .docente .rot{color:var(--roxo)}
+.alerta{background:var(--laranja-claro);border-color:var(--laranja)} .alerta .rot{color:var(--laranja)}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:16px 18px}
+.card h4{margin:0 0 6px;font-size:15px;color:var(--azul-esc);text-align:center}
+.card p{margin:0;font-size:14px;color:var(--tinta2)}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--tinta2)}
+.card li{margin-bottom:5px}
+.card .regra{margin-top:8px;font-size:12.5px;color:var(--azul-esc);background:var(--azul-claro);border-radius:6px;padding:7px 9px}
+
+.tab-wrap{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+thead th{background:var(--fundo2);font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--tinta2);border-bottom:2px solid var(--linha)}
+.bg{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;letter-spacing:.4px;white-space:nowrap}
+.bg-i{background:var(--azul-claro);color:var(--azul);border:1px solid #bcd8ee}
+.bg-t{background:var(--laranja-claro);color:var(--laranja);border:1px solid #f5d5b0}
+.bg-a{background:var(--roxo-claro);color:var(--roxo);border:1px solid #d8c9ef}
+
+.check{list-style:none;padding:0;margin:0 0 16px}
+.check li{padding-left:28px;position:relative;margin-bottom:9px;color:var(--tinta2)}
+.check li::before{content:"";position:absolute;left:0;top:3px;width:15px;height:15px;border:2px solid var(--verde);border-radius:4px}
+
+/* ---------- Cartões de requisito (backlog das telas) ---------- */
+.req-card{border:1px solid var(--linha);border-radius:10px;overflow:hidden;margin-bottom:16px;background:#fff}
+.req-card .cab{background:var(--azul);color:#fff;padding:10px 16px;font-weight:700;font-size:14.5px}
+.req-card.novo .cab{background:var(--laranja)}
+.req-card .corpo{padding:14px 16px}
+.req-card ul{margin:0;padding-left:0;list-style:none}
+.req-card li{margin-bottom:9px;font-size:14.5px;color:var(--tinta2);display:flex;gap:8px;align-items:baseline}
+.req-card li:last-child{margin-bottom:0}
+.req-card .bg{flex:none}
+
+/* ---------- Issue (modelo) e template de prompt ---------- */
+code{font-family:var(--mono);font-size:.9em;background:var(--fundo2);border:1px solid var(--linha);border-radius:5px;padding:1px 5px}
+.btn{font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:7px;border:1px solid var(--linha);background:#fff;color:var(--tinta2);cursor:pointer}
+.btn:hover{border-color:var(--azul);color:var(--azul)}
+.tpl{border:1px solid var(--linha);border-radius:10px;margin:14px 0 0;overflow:hidden}
+.tpl-head{display:flex;align-items:center;gap:10px;background:var(--fundo2);padding:9px 14px;border-bottom:1px solid var(--linha)}
+.tpl-head h4{margin:0;font-size:13.5px;color:var(--tinta)}
+.tpl-head .btn{margin-left:auto}
+.tpl pre{margin:0;padding:14px 16px;font-family:var(--mono);font-size:12.8px;line-height:1.6;white-space:pre-wrap;overflow-x:auto;background:#fff;color:var(--tinta)}
+.num-i{font-family:var(--mono);color:var(--tinta2);font-weight:600}
+.gh-lbl{display:inline-block;border-radius:99px;padding:0 9px;font-size:11px;font-weight:700;line-height:20px;white-space:nowrap}
+.gh-lbl.feat{background:#a2eeef;color:#0a3d40}
+details.issue{border:1px solid var(--linha);border-radius:10px;margin:14px 0;background:#fff}
+details.issue summary{cursor:pointer;padding:12px 16px;font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap;list-style:none;color:var(--tinta)}
+details.issue summary::-webkit-details-marker{display:none}
+details.issue summary::before{content:"▸";color:var(--tinta2);transition:transform .15s}
+details.issue[open] summary::before{transform:rotate(90deg)}
+details.issue[open] summary{border-bottom:1px solid var(--linha)}
+details.issue .tpl{margin:12px 14px 14px;border:0;border-top:1px solid var(--linha);border-radius:0}
+details.issue .tpl-head{background:#fff;padding:0 0 8px}
+
+/* ---------- Mockups de celular (mesmo componente do "Interfaces na Prática") ---------- */
+.fones{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin:24px 0}
+.fone-fig{margin:0;padding:0;background:none;border:0}
+.fone{width:226px;height:430px;border:9px solid #1a1f26;border-radius:30px;background:#fbfcfe;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);font-size:12px;line-height:1.35;display:flex;flex-direction:column;margin:0 auto}
+.fone .status{flex:none;height:20px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:10px;font-weight:700;color:var(--tinta)}
+.fone .appbar{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:14px;font-weight:600}
+.fone .tela{flex:1;padding:10px 12px;overflow:hidden;display:flex;flex-direction:column;gap:8px}
+.fone .navbar{flex:none;display:flex;justify-content:space-around;padding:7px 0 9px;background:#eaf0f7;font-size:9.5px}
+.fone .navbar span{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--tinta2)}
+.fone .navbar i{font-style:normal;font-size:14px;padding:1px 14px;border-radius:99px}
+.fone .navbar .on{color:var(--tinta);font-weight:700}
+.fone .navbar .on i{background:#cfe1f5}
+.rodape-fone{text-align:center;font-size:12.5px;color:var(--tinta2);margin-top:8px;max-width:226px;font-weight:600}
+.f-titulo{font-size:16px;font-weight:700;color:var(--tinta)}
+.f-sub{color:var(--tinta2)}
+.f-btn{background:var(--azul);color:#fff;border-radius:99px;text-align:center;padding:10px;font-weight:600;font-size:12.5px}
+.f-campo{border:1px solid #9aa4b1;border-radius:4px;padding:8px 10px;color:#6b7684;background:#fff}
+.f-card{border-radius:12px;background:#eef2f7;padding:8px;display:flex;gap:8px;align-items:center}
+.f-av{width:30px;height:30px;border-radius:50%;background:#d3e3f5;display:grid;place-items:center;flex:none;font-size:14px}
+.f-hero{height:64px;border-radius:14px;background:#d3e3f5;display:grid;place-items:center;font-size:40px}
+.f-espaco{flex:1}
+.f-lista{display:flex;align-items:center;gap:9px;padding:7px 2px;border-bottom:1px solid #e6eaef}
+.f-lista b{display:block;font-size:11.5px}
+.f-lista small{color:var(--tinta2);font-size:10px}
+.fone .valor{flex:1 1 60px;text-align:center;padding:8px 6px;border-radius:8px;background:#d6e8dc;font-size:11.5px;font-weight:700;color:#0f3d26}
+.fone .valor.on{background:var(--verde);color:#fff}
+.fone .radio{width:14px;height:14px;border-radius:50%;border:1.5px solid #9aa4b1;margin-left:auto;flex:none}
+.fone .radio.on{border:4px solid var(--verde)}
+.fone .mov{margin-left:auto;text-align:right;font-weight:700;font-size:11px;flex:none}
+.fone .mov.pos{color:var(--verde)}
+.fone .mov.neg{color:var(--vermelho)}
+.fone .mov small{display:block;font-weight:400;color:var(--tinta2);font-size:9px;margin-top:1px}
+.legenda{font-size:13.5px;color:var(--tinta2);text-align:center;margin-top:4px}
+
+.aviso{background:var(--fundo2);border:1px solid var(--linha);border-radius:12px;padding:16px 18px;font-size:14px;color:var(--tinta2);margin-top:30px}
+
+@media(max-width:720px){.g2,.g3,.g4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topo">
+  <div class="faixa-conteudo">
+    <a class="voltar" href="index.html">&larr; Voltar para a Unidade 03</a>
+    <span class="tag">Unidade Curricular 03 · Situação de Aprendizagem</span>
+    <h1>Recarga de Vale-Transporte</h1>
+    <p>Um projeto pequeno, com wireframes de alta fidelidade e requisitos já prontos, para treinar leiaute, arquitetura MVC, navegação e formulários em Flutter com o que você já viu até agora na unidade.</p>
+  </div>
+</div>
+
+<main class="pag" style="margin:0 auto;padding:36px 20px 60px">
+
+<div class="capa">
+  <span class="tag">Projeto fictício</span>
+  <div class="nome">CartãoVT Recarga</div>
+  <p>Uma empresa de transporte metropolitano fictícia quer um jeito simples do passageiro consultar o saldo do cartão de vale-transporte e fazer uma recarga pelo celular, sem precisar ir até um ponto físico. Você vai construir esse aplicativo em Flutter, com arquitetura MVC, a partir das 6 telas já desenhadas abaixo.</p>
+  <div class="meta">
+    <div><b>6 telas</b>Login, início, valor, pagamento, confirmação e histórico</div>
+    <div><b>Individual ou em dupla</b>A critério do instrutor</div>
+    <div><b>Entrega</b>Link do repositório + app rodando no emulador</div>
+  </div>
+</div>
+
+<h2>Contextualização do projeto</h2>
+<div class="box pratica"><span class="rot">O combinado com a cliente</span><p>Nossa equipe fechou um contrato com a cliente fictícia <b>Joana Dark</b> para desenvolver o <i>CartãoVT Recarga</i>. O design das 5 primeiras telas já foi aprovado por ela. Durante a aula, porém, a cliente pediu uma adição ao escopo para viabilizar o lançamento: a <b>Tela 6 — Histórico de Recargas</b>, mostrando os débitos e créditos do cartão.</p></div>
+<p>Nesta atividade, vocês atuam como <b>desenvolvedores Flutter</b>: a análise de requisitos já foi feita e está detalhada mais abaixo, tela por tela, para que o grupo possa focar na programação e na organização do código — não há API nem banco de dados de verdade, os dados podem ficar fixos no próprio código.</p>
+
+<div class="box docente"><span class="rot">Como ela é diferente da Atividade 8 da UC1</span><p>Na UC1, vocês desenharam o wireframe a partir de um briefing. Aqui, o wireframe e os requisitos já estão prontos, e o trabalho é <b>programar</b> as telas em Flutter, organizadas em Model, View e Controller — a prática de leiaute, requisitos e código que esta unidade está ensinando.</p></div>
+
+<h2>O que você vai praticar</h2>
+<div class="grid g4">
+  <div class="card"><h4>Leiaute</h4><p>Reproduzir cada tela com os widgets certos (<code>Column</code>, <code>Row</code>, <code>Card</code>, <code>ListView</code>), respeitando espaçamento e hierarquia visual.</p></div>
+  <div class="card"><h4>Arquitetura</h4><p>Organizar o projeto em camadas, separando dados (Model), telas (View) e estado/regras (Controller).</p></div>
+  <div class="card"><h4>Navegação</h4><p>Usar o <code>Navigator</code> para avançar de uma tela para a próxima, voltar, e acessar o histórico a qualquer momento.</p></div>
+  <div class="card"><h4>Entrada de dados</h4><p>Um campo de texto para o valor da recarga e uma lista de opções selecionáveis para a forma de pagamento.</p></div>
+</div>
+
+<h2>Padrão arquitetural: MVC</h2>
+<p>Para que o código fique fácil de manter — e de testar mais adiante, na UC4 — o projeto deve seguir o padrão <b>MVC (Model‑View‑Controller)</b> visto na Aula 6, com a separação de responsabilidades entre as três camadas.</p>
+<div class="grid g3">
+  <div class="card">
+    <h4>📁 Model</h4>
+    <p>Os dados e as regras de negócio puras do cartão.</p>
+    <ul>
+      <li>Classes como <code>CartaoModel</code> e <code>MovimentacaoModel</code>.</li>
+      <li>Guarda saldo, número do cartão e a lista de movimentações.</li>
+    </ul>
+    <div class="regra"><b>Regra de ouro:</b> não importa nada de Material Design nem de widgets.</div>
+  </div>
+  <div class="card">
+    <h4>📁 View</h4>
+    <p>A interface do usuário: as telas e os componentes visuais.</p>
+    <ul>
+      <li>Uma tela por arquivo (ex.: <code>login_screen.dart</code>, <code>historico_screen.dart</code>).</li>
+      <li>Monta a árvore de widgets a partir do wireframe de cada tela.</li>
+    </ul>
+    <div class="regra"><b>Regra de ouro:</b> não calcula saldo nem decide regra de negócio.</div>
+  </div>
+  <div class="card">
+    <h4>📁 Controller</h4>
+    <p>A ponte entre a tela e os dados.</p>
+    <ul>
+      <li>Classe <code>RecargaController</code>, com <code>ChangeNotifier</code> ou <code>ValueNotifier</code>.</li>
+      <li>Recebe o toque do usuário, atualiza o Model e avisa a View.</li>
+    </ul>
+    <div class="regra"><b>Regra de ouro:</b> é quem soma o valor da recarga ao saldo.</div>
+  </div>
+</div>
+
+<h2>Requisitos das 6 telas</h2>
+<p>Legenda: <span class="bg bg-i">RF</span> Requisito Funcional · <span class="bg bg-t">RNF</span> Requisito Não Funcional · <span class="bg bg-a">RN</span> Regra de Negócio.</p>
+
+<div class="req-card">
+  <div class="cab">Tela 1 — Entrada (Login)</div>
+  <div class="corpo"><ul>
+    <li><span class="bg bg-i">RF01</span> O formulário coleta "Número do cartão" e "Senha".</li>
+    <li><span class="bg bg-a">RN01</span> O campo do número do cartão aceita somente números.</li>
+    <li><span class="bg bg-a">RN02</span> A senha fica em formato oculto (<code>obscureText: true</code>).</li>
+    <li><span class="bg bg-a">RN03</span> O Controller não libera a navegação com campos vazios.</li>
+  </ul></div>
+</div>
+
+<div class="req-card">
+  <div class="cab">Tela 2 — Início e Saldo</div>
+  <div class="corpo"><ul>
+    <li><span class="bg bg-i">RF02</span> Exibe o nome do passageiro e o saldo disponível formatado em reais (R$ 12,50).</li>
+    <li><span class="bg bg-i">RF03</span> Exibe a data e a hora da última recarga, como texto de apoio.</li>
+    <li><span class="bg bg-i">RF04</span> Barra de navegação inferior com Início, Histórico e Perfil.</li>
+    <li><span class="bg bg-a">RN04</span> O toque em "Recarregar saldo" empilha (<code>push</code>) a Tela 3.</li>
+    <li><span class="bg bg-a">RN05</span> O item "Histórico" da barra inferior navega até a Tela 6.</li>
+  </ul></div>
+</div>
+
+<div class="req-card">
+  <div class="cab">Tela 3 — Escolher Valor</div>
+  <div class="corpo"><ul>
+    <li><span class="bg bg-i">RF05</span> Quatro opções de valor pronto (R$ 10, R$ 20, R$ 30, R$ 50).</li>
+    <li><span class="bg bg-i">RF06</span> Um campo de texto para "Outro valor".</li>
+    <li><span class="bg bg-a">RN06</span> Selecionar um valor pronto limpa o campo "Outro valor", e vice-versa.</li>
+    <li><span class="bg bg-a">RN07</span> O valor mínimo de R$ 10,00 é o que libera o botão "Continuar".</li>
+  </ul></div>
+</div>
+
+<div class="req-card">
+  <div class="cab">Tela 4 — Forma de Pagamento</div>
+  <div class="corpo"><ul>
+    <li><span class="bg bg-i">RF07</span> Exibe no topo o valor exato escolhido na Tela 3.</li>
+    <li><span class="bg bg-i">RF08</span> Lista de formas de pagamento: Pix, cartão de crédito e boleto.</li>
+    <li><span class="bg bg-a">RN08</span> Apenas uma forma de pagamento pode estar selecionada por vez.</li>
+  </ul></div>
+</div>
+
+<div class="req-card">
+  <div class="cab">Tela 5 — Confirmação</div>
+  <div class="corpo"><ul>
+    <li><span class="bg bg-i">RF09</span> Exibe um ícone de sucesso e o resumo da recarga.</li>
+    <li><span class="bg bg-a">RN09</span> <b>Cálculo do saldo:</b> o Controller soma o valor recarregado ao saldo anterior para mostrar o "Novo saldo".</li>
+    <li><span class="bg bg-a">RN10</span> "Voltar ao início" remove as telas de recarga da pilha e volta direto para a Tela 2, já com o saldo atualizado.</li>
+  </ul></div>
+</div>
+
+<div class="req-card novo">
+  <div class="cab">Tela 6 — Histórico (novo escopo pedido pela Joana Dark)</div>
+  <div class="corpo"><ul>
+    <li><span class="bg bg-i">RF10</span> Lista as movimentações do cartão (recargas e usos) em ordem decrescente de data — a mais recente primeiro.</li>
+    <li><span class="bg bg-i">RF11</span> Cada item da lista mostra: data e hora, valor com sinal, e a descrição da movimentação (recarga ou uso).</li>
+    <li><span class="bg bg-t">RNF01</span> A lista é construída item a item (ex.: <code>ListView.builder</code>), para rolar bem mesmo com muitas movimentações.</li>
+    <li><span class="bg bg-a">RN11</span> Créditos (recargas) aparecem em verde com "+"; débitos (uso do cartão) aparecem em vermelho com "−".</li>
+  </ul></div>
+</div>
+
+<h2>Wireframes de alta fidelidade das 6 telas</h2>
+<p>O passageiro abre o aplicativo, entra com o cartão, vê o saldo atual, escolhe quanto quer recarregar, escolhe a forma de pagamento e recebe a confirmação com o novo saldo. A qualquer momento, pela barra inferior da Tela 2, ele também pode abrir o histórico de débitos e créditos do cartão (Tela 6). As telas abaixo já estão em alta fidelidade — cores, textos e componentes definidos — para que o foco da atividade seja o código, não o desenho.</p>
+
+<div class="fones">
+
+  <figure class="fone-fig">
+    <div class="fone">
+      <div class="status"><span>9:41</span><span>▮▮▮ 🔋</span></div>
+      <div class="tela" style="justify-content:center;gap:10px">
+        <div style="text-align:center;font-size:40px">🚌</div>
+        <div class="f-titulo" style="text-align:center;color:var(--verde)">CartãoVT Recarga</div>
+        <div class="f-sub" style="text-align:center">Consulte o saldo e recarregue seu cartão de vale-transporte.</div>
+        <div class="f-campo">💳 Número do cartão</div>
+        <div class="f-campo">🔒 Senha</div>
+        <div class="f-btn" style="background:var(--verde)">Entrar</div>
+      </div>
+    </div>
+    <div class="rodape-fone">Tela 1 · Entrada</div>
+  </figure>
+
+  <figure class="fone-fig">
+    <div class="fone">
+      <div class="status"><span>9:41</span><span>▮▮▮ 🔋</span></div>
+      <div class="appbar">Olá, Marina</div>
+      <div class="tela">
+        <div class="f-hero" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--verde-claro);height:72px">
+          <span style="font-size:10.5px;color:var(--tinta2)">Saldo disponível</span>
+          <span style="font-size:22px;font-weight:700;color:var(--verde)">R$ 12,50</span>
+        </div>
+        <div class="f-sub">Cartão •••• 4821</div>
+        <div class="f-btn" style="background:var(--verde)">+ Recarregar saldo</div>
+        <div class="f-espaco"></div>
+        <div class="f-sub" style="font-size:10.5px">Última recarga: 03/11 às 08:12</div>
+      </div>
+      <div class="navbar"><span class="on"><i>🏠</i>Início</span><span><i>🧾</i>Histórico</span><span><i>👤</i>Perfil</span></div>
+    </div>
+    <div class="rodape-fone">Tela 2 · Início e saldo</div>
+  </figure>
+
+  <figure class="fone-fig">
+    <div class="fone">
+      <div class="status"><span>9:41</span><span>▮▮▮ 🔋</span></div>
+      <div class="appbar">← Recarregar</div>
+      <div class="tela">
+        <div class="f-sub">Escolha um valor</div>
+        <div style="display:flex;gap:6px">
+          <div class="valor">R$ 10</div>
+          <div class="valor on">R$ 20</div>
+          <div class="valor">R$ 30</div>
+          <div class="valor">R$ 50</div>
+        </div>
+        <div class="f-campo">R$ Outro valor</div>
+        <div class="f-espaco"></div>
+        <div class="f-btn" style="background:var(--verde)">Continuar</div>
+      </div>
+    </div>
+    <div class="rodape-fone">Tela 3 · Escolher valor</div>
+  </figure>
+
+  <figure class="fone-fig">
+    <div class="fone">
+      <div class="status"><span>9:41</span><span>▮▮▮ 🔋</span></div>
+      <div class="appbar">← Forma de pagamento</div>
+      <div class="tela">
+        <div class="f-sub">Valor da recarga: <b style="color:var(--tinta)">R$ 20,00</b></div>
+        <div class="f-lista"><div class="f-av">📱</div><div><b>Pix</b><small>Aprovação imediata</small></div><div class="radio on"></div></div>
+        <div class="f-lista"><div class="f-av">💳</div><div><b>Cartão de crédito</b><small>Visa •••• 1234</small></div><div class="radio"></div></div>
+        <div class="f-lista"><div class="f-av">🧾</div><div><b>Boleto</b><small>Compensação em 1 dia útil</small></div><div class="radio"></div></div>
+        <div class="f-espaco"></div>
+        <div class="f-btn" style="background:var(--verde)">Confirmar pagamento</div>
+      </div>
+    </div>
+    <div class="rodape-fone">Tela 4 · Forma de pagamento</div>
+  </figure>
+
+  <figure class="fone-fig">
+    <div class="fone">
+      <div class="status"><span>9:41</span><span>▮▮▮ 🔋</span></div>
+      <div class="tela" style="justify-content:center;gap:10px;text-align:center">
+        <div style="font-size:40px">✅</div>
+        <div class="f-titulo" style="color:var(--verde)">Recarga concluída!</div>
+        <div class="f-sub">R$ 20,00 adicionados ao cartão •••• 4821</div>
+        <div class="f-card" style="justify-content:space-between"><b>Novo saldo</b><b style="color:var(--verde)">R$ 32,50</b></div>
+        <div class="f-espaco"></div>
+        <div class="f-btn" style="background:var(--verde)">Voltar ao início</div>
+      </div>
+    </div>
+    <div class="rodape-fone">Tela 5 · Confirmação</div>
+  </figure>
+
+  <figure class="fone-fig">
+    <div class="fone">
+      <div class="status"><span>9:41</span><span>▮▮▮ 🔋</span></div>
+      <div class="appbar">← Histórico</div>
+      <div class="tela" style="gap:2px">
+        <div class="f-lista"><div class="f-av">💳</div><div><b>Recarga via Pix</b><small>08/11 às 09:14</small></div><div class="mov pos">+R$ 20,00</div></div>
+        <div class="f-lista"><div class="f-av">🚌</div><div><b>Uso · Linha 420</b><small>08/11 às 09:40</small></div><div class="mov neg">−R$ 4,40</div></div>
+        <div class="f-lista"><div class="f-av">🚌</div><div><b>Uso · Linha 115</b><small>07/11 às 18:02</small></div><div class="mov neg">−R$ 4,40</div></div>
+        <div class="f-lista"><div class="f-av">💳</div><div><b>Recarga via cartão</b><small>05/11 às 12:30</small></div><div class="mov pos">+R$ 30,00</div></div>
+        <div class="f-lista"><div class="f-av">🚌</div><div><b>Uso · Linha 420</b><small>03/11 às 08:15</small></div><div class="mov neg">−R$ 4,40</div></div>
+      </div>
+    </div>
+    <div class="rodape-fone">Tela 6 · Histórico</div>
+  </figure>
+
+</div>
+<p class="legenda">Fluxo principal da recarga: Entrada → Início/Saldo → Escolher valor → Forma de pagamento → Confirmação (volta para o Início). A Tela 6 (Histórico) é acessada a qualquer momento pela barra inferior da Tela 2. Ícones aqui são emojis ilustrativos; no Flutter, use <code>Icon</code> do Material.</p>
+
+<h2>Como escrever uma issue</h2>
+<p>Na Aula 3 vocês já viram o que é uma issue no GitHub. Para este projeto, cada uma das 6 telas vira pelo menos uma issue, escrita a partir dos requisitos (RF/RNF/RN) que já estão prontos acima. O exemplo abaixo transforma os requisitos da <b>Tela 1 — Entrada</b> numa issue completa; use-o como modelo para escrever as issues das telas 2 a 6.</p>
+
+<details class="issue" open><summary><span class="num-i">#1</span>Criar a tela de entrada (login) do cartão <span class="gh-lbl feat">enhancement</span></summary>
+<div class="tpl"><div class="tpl-head"><h4>Descrição da issue #1</h4><button class="btn" onclick="copiar(this)">Copiar</button></div><pre>## Por quê
+Como passageiro, quero entrar com o número do cartão e a senha, para acessar
+meu saldo e fazer recargas com segurança.
+
+## Tarefas
+- [ ] Criar o model `CartaoModel` com número do cartão e saldo
+- [ ] Criar `LoginController` com a validação dos campos
+- [ ] Criar `LoginScreen` com os campos "Número do cartão" e "Senha"
+- [ ] Campo do cartão aceita somente números (RN01)
+- [ ] Campo da senha com texto oculto, `obscureText: true` (RN02)
+
+## Critérios de aceite
+- [ ] Com algum campo vazio, "Entrar" mostra mensagem de erro e não navega (RN03)
+- [ ] Digitar uma letra no campo do cartão não é aceito
+- [ ] Com cartão e senha preenchidos, "Entrar" leva até a Tela 2</pre></div></details>
+
+<div class="box dica"><span class="rot">As três partes de toda issue</span><p><b>Por quê</b> explica o motivo, no formato "Como [quem], quero [o quê], para [benefício]" — normalmente vem direto do RF principal da tela. <b>Tarefas</b> são passos técnicos de código, pensando separadamente em Model, View e Controller. <b>Critérios de aceite</b> são testes que qualquer colega consegue conferir — muitos vêm direto das regras de negócio (RN) já levantadas.</p></div>
+
+<h2>Use IA para detalhar os requisitos</h2>
+<p>As tarefas e os critérios de aceite de uma issue não precisam sair prontos da sua cabeça. Um assistente de IA (Claude, ChatGPT, Gemini, Copilot Chat etc.) ajuda a rascunhar rápido a partir do que vocês já têm — os RF/RNF/RN desta página e uma descrição do wireframe. O trabalho da equipe é revisar, cortar o que não faz sentido e só então colar no GitHub.</p>
+
+<ol>
+  <li><b>Reúnam o que já têm.</b> Não comecem o prompt do zero: copiem o nome da tela, os RF/RNF/RN dela (na seção "Requisitos das 6 telas" acima) e escrevam uma frase descrevendo o que aparece no wireframe.</li>
+  <li><b>Usem o modelo de prompt abaixo</b>, trocando os trechos entre colchetes pelos dados da tela que estão escrevendo.</li>
+  <li><b>Leiam a resposta com espírito crítico.</b> Risquem tarefas que não combinem com o wireframe, ajustem nomes de classe para o padrão MVC da atividade (ex.: <code>xxxController</code>, <code>xxxScreen</code>) e só depois colem o resultado final na issue do GitHub.</li>
+</ol>
+
+<div class="tpl"><div class="tpl-head"><h4>Modelo de prompt</h4><button class="btn" onclick="copiar(this)">Copiar</button></div><pre>Você é um analista de requisitos ajudando uma equipe de alunos iniciantes em
+Flutter a escrever uma issue de GitHub.
+
+Contexto do projeto: um app chamado "CartãoVT Recarga", em Flutter, com
+arquitetura MVC (Model, View, Controller), feito para uma situação de
+aprendizagem do curso Desenvolvedor Mobile.
+
+Tela: [nome da tela, ex.: Tela 6 — Histórico]
+
+Requisitos já levantados para essa tela:
+[cole aqui os RF/RNF/RN da tela, copiados da seção "Requisitos das 6 telas"]
+
+Descrição rápida do wireframe: [descreva em 1 ou 2 frases o que aparece na tela]
+
+Gere uma issue de GitHub em Markdown, no seguinte formato, sem nenhuma
+explicação fora dele:
+
+## Por quê
+(uma frase no formato "Como passageiro, quero ..., para ...")
+
+## Tarefas
+(4 a 6 tarefas técnicas, pensando separadamente em Model, View e Controller)
+
+## Critérios de aceite
+(3 a 5 critérios que dá para testar na tela, derivados dos requisitos que colei acima)</pre></div>
+
+<div class="box alerta"><span class="rot">Antes de colar no GitHub</span><p>A IA erra e inventa detalhes — ela não viu o wireframe de vocês nem rodou o código. Comparem cada tarefa e cada critério com os requisitos reais da tela antes de aceitar. E, mesmo num projeto fictício como este, não colem senhas, dados pessoais ou qualquer informação sigilosa de verdade dentro de um prompt: é um hábito que vale para qualquer projeto, inclusive os de cliente real.</p></div>
+
+<h2>O que entregar</h2>
+<ul class="check">
+  <li>As 6 telas programadas em Flutter, com a mesma estrutura de leiaute dos wireframes (não precisa ser pixel a pixel, mas a hierarquia e o agrupamento dos elementos devem ser os mesmos).</li>
+  <li>Uma issue no GitHub para cada uma das 6 telas, seguindo o modelo da seção "Como escrever uma issue".</li>
+  <li>Projeto organizado em Model, View e Controller, mesmo que de forma simples (uma pasta para cada camada já resolve).</li>
+  <li>Navegação funcionando entre as 6 telas: o fluxo de recarga na ordem correta, com volta da Tela 5 para a Tela 2, e o acesso à Tela 6 pela barra inferior.</li>
+  <li>Na Tela 3, ao escolher um valor pronto ou digitar outro valor, esse valor deve aparecer na Tela 4 e na Tela 5.</li>
+  <li>Na Tela 4, apenas uma forma de pagamento pode estar selecionada por vez.</li>
+  <li>Na Tela 6, a lista de movimentações (pode ser uma lista fixa no código) aparece em ordem decrescente de data, com créditos em verde e débitos em vermelho.</li>
+  <li>Projeto versionado no GitHub, com pelo menos um commit por tela.</li>
+</ul>
+
+<div class="box dica"><span class="rot">Por onde começar</span><p>Siga o mesmo caminho da Aula 9: monte uma tela por vez, de fora para dentro (primeiro os blocos maiores — cabeçalho, conteúdo, rodapé —, depois os detalhes). Deixe a Tela 2 (início) por último entre as mais simples: ela depende do valor escolhido lá na frente para mostrar o saldo atualizado, então é mais fácil programar o fluxo de recarga e a Tela 6 primeiro, e voltar para ajustá-la depois.</p></div>
+
+<h2>Como vai ser avaliado</h2>
+<div class="tab-wrap">
+<table>
+<thead><tr><th style="width:70px">Indicador</th><th>O que será observado</th></tr></thead>
+<tbody>
+<tr><td><span class="bg bg-i">I1</span></td><td>As telas programadas seguem a estrutura e a hierarquia visual dos wireframes de cada uma das 6 telas.</td></tr>
+<tr><td><span class="bg bg-i">I2</span></td><td>O projeto está organizado em camadas (models, views, controllers), mesmo que de forma simples.</td></tr>
+<tr><td><span class="bg bg-i">I4</span></td><td>A navegação entre as 6 telas funciona na ordem correta, e o valor escolhido chega até a tela de confirmação.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="aviso">Os wireframes e os requisitos desta página são ilustrativos e foram criados para esta atividade — "CartãoVT" e "Joana Dark" são nomes fictícios e não representam nenhuma empresa, cartão ou pessoa real.</div>
+
+</main>
+<footer>Desenvolvedor Mobile — Senac Linhares · Instrutor: Welton Castoldi</footer>
+<script>
+function copiar(botao){
+  var texto = botao.closest('.tpl').querySelector('pre').innerText;
+  var concluir = function(){
+    var original = botao.textContent;
+    botao.textContent = 'Copiado';
+    setTimeout(function(){ botao.textContent = original; }, 1800);
+  };
+  if (navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(texto).then(concluir, function(){ fallback(texto, concluir); });
+  } else {
+    fallback(texto, concluir);
+  }
+}
+function fallback(texto, concluir){
+  var ta = document.createElement('textarea');
+  ta.value = texto;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); concluir(); } catch(e) { window.prompt('Copie o texto abaixo:', texto); }
+  document.body.removeChild(ta);
+}
+window.addEventListener('beforeprint', function(){
+  document.querySelectorAll('details').forEach(function(d){ d.setAttribute('open', ''); });
+});
+</script>
+</body>
+</html>
