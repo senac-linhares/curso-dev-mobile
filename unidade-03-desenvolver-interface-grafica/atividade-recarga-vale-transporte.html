@@ -16,7 +16,7 @@ main.pag{max-width:900px}
 .capa{background:linear-gradient(135deg,var(--azul-esc),var(--azul) 55%,#0b6ab0);color:#fff;border-radius:14px;padding:34px 32px;margin:4px 0 28px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
 .capa .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:4px 11px;border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase}
 .capa .nome{color:#fff;margin:14px 0 10px;font-size:30px;line-height:1.2;font-weight:700}
-.capa p{color:rgba(255,255,255,.92);margin:0;max-width:62ch}
+main.pag .capa p{color:rgba(255,255,255,.92);margin:0;max-width:62ch}
 .capa .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .capa .meta div{background:rgba(255,255,255,.12);border-radius:8px;padding:9px 14px;font-size:13px}
 .capa .meta b{display:block;font-size:16px;font-weight:700}
@@ -152,10 +152,10 @@ details.issue .tpl-head{background:#fff;padding:0 0 8px}
 </div>
 
 <h2>Contextualização do projeto</h2>
-<div class="box pratica"><span class="rot">O combinado com a cliente</span><p>Nossa equipe fechou um contrato com a cliente fictícia <b>Joana Dark</b> para desenvolver o <i>CartãoVT Recarga</i>. O design das 5 primeiras telas já foi aprovado por ela. Durante a aula, porém, a cliente pediu uma adição ao escopo para viabilizar o lançamento: a <b>Tela 6 — Histórico de Recargas</b>, mostrando os débitos e créditos do cartão.</p></div>
-<p>Nesta atividade, vocês atuam como <b>desenvolvedores Flutter</b>: a análise de requisitos já foi feita e está detalhada mais abaixo, tela por tela, para que o grupo possa focar na programação e na organização do código — não há API nem banco de dados de verdade, os dados podem ficar fixos no próprio código.</p>
+<div class="box pratica"><span class="rot">O briefing do projeto</span><p>Vocês integram uma fábrica de software fictícia contratada pela <b>Metropolitana Transportes</b>, concessionária fictícia responsável pelo cartão de vale-transporte da região, para desenvolver o aplicativo <i>CartãoVT Recarga</i>. O contrato foi firmado com <b>Joana Dark</b>, gerente de produto da concessionária, e o design já passou por uma rodada de validação: as 5 primeiras telas estão com o leiaute aprovado e assinado. Na última reunião de alinhamento, porém, Joana trouxe uma mudança de escopo necessária para viabilizar o lançamento: incluir a <b>Tela 6 — Histórico de Recargas</b>, para que o passageiro acompanhe os débitos e créditos do cartão sem precisar recorrer à central de atendimento.</p></div>
+<p>A equipe de UX já concluiu o levantamento de requisitos e entregou os wireframes de alta fidelidade das 6 telas, detalhados tela por tela mais abaixo. Cabe a vocês, como <b>desenvolvedores Flutter</b>, transformar esse material em código funcional — sem se preocupar com integração de API ou banco de dados reais: por ora, os dados podem ficar fixos no próprio código, como em um protótipo navegável.</p>
 
-<div class="box docente"><span class="rot">Como ela é diferente da Atividade 8 da UC1</span><p>Na UC1, vocês desenharam o wireframe a partir de um briefing. Aqui, o wireframe e os requisitos já estão prontos, e o trabalho é <b>programar</b> as telas em Flutter, organizadas em Model, View e Controller — a prática de leiaute, requisitos e código que esta unidade está ensinando.</p></div>
+<div class="box docente"><span class="rot">Como esta atividade se diferencia da Atividade 8 da UC1</span><p>Na UC1, a equipe recebeu um briefing e desenhou o wireframe do zero. Aqui, o wireframe e os requisitos chegam prontos — como costuma acontecer num time real que recebe o design já validado por UX e Produto —, e o foco do trabalho passa a ser <b>programar</b> as telas em Flutter, organizadas em Model, View e Controller.</p></div>
 
 <h2>O que você vai praticar</h2>
 <div class="grid g4">
@@ -385,9 +385,16 @@ meu saldo e fazer recargas com segurança.
 ## Critérios de aceite
 - [ ] Com algum campo vazio, "Entrar" mostra mensagem de erro e não navega (RN03)
 - [ ] Digitar uma letra no campo do cartão não é aceito
-- [ ] Com cartão e senha preenchidos, "Entrar" leva até a Tela 2</pre></div></details>
+- [ ] Com cartão e senha preenchidos, "Entrar" leva até a Tela 2
+
+## Testes automatizados
+- [ ] Teste para o critério "campo vazio não navega"
+- [ ] Teste para o critério "caractere não numérico não é aceito no campo do cartão"
+- [ ] Teste para o critério "cartão e senha válidos levam até a Tela 2"</pre></div></details>
 
 <div class="box dica"><span class="rot">As três partes de toda issue</span><p><b>Por quê</b> explica o motivo, no formato "Como [quem], quero [o quê], para [benefício]" — normalmente vem direto do RF principal da tela. <b>Tarefas</b> são passos técnicos de código, pensando separadamente em Model, View e Controller. <b>Critérios de aceite</b> são testes que qualquer colega consegue conferir — muitos vêm direto das regras de negócio (RN) já levantadas.</p></div>
+
+<div class="box pratica"><span class="rot">Cada critério de aceite vira um teste automatizado</span><p>Depois de escrever os critérios de aceite de uma issue, crie <b>um teste automatizado para cada um deles</b> (ex.: com <code>flutter_test</code> e <code>testWidgets</code>). Se um critério diz "com algum campo vazio, 'Entrar' não navega", o teste simula esse cenário e confere o resultado. Assim, sempre que alguém alterar a tela mais adiante, basta rodar os testes para saber se ela ainda atende ao que foi combinado — essa prática será aprofundada na UC4, mas já começa a ser treinada aqui.</p></div>
 
 <h2>Use IA para detalhar os requisitos</h2>
 <p>As tarefas e os critérios de aceite de uma issue não precisam sair prontos da sua cabeça. Um assistente de IA (Claude, ChatGPT, Gemini, Copilot Chat etc.) ajuda a rascunhar rápido a partir do que vocês já têm — os RF/RNF/RN desta página e uma descrição do wireframe. O trabalho da equipe é revisar, cortar o que não faz sentido e só então colar no GitHub.</p>
@@ -422,7 +429,10 @@ explicação fora dele:
 (4 a 6 tarefas técnicas, pensando separadamente em Model, View e Controller)
 
 ## Critérios de aceite
-(3 a 5 critérios que dá para testar na tela, derivados dos requisitos que colei acima)</pre></div>
+(3 a 5 critérios que dá para testar na tela, derivados dos requisitos que colei acima)
+
+## Testes automatizados
+(um teste automatizado para cada critério de aceite listado acima, identificado pelo critério que ele cobre)</pre></div>
 
 <div class="box alerta"><span class="rot">Antes de colar no GitHub</span><p>A IA erra e inventa detalhes — ela não viu o wireframe de vocês nem rodou o código. Comparem cada tarefa e cada critério com os requisitos reais da tela antes de aceitar. E, mesmo num projeto fictício como este, não colem senhas, dados pessoais ou qualquer informação sigilosa de verdade dentro de um prompt: é um hábito que vale para qualquer projeto, inclusive os de cliente real.</p></div>
 
@@ -435,6 +445,7 @@ explicação fora dele:
   <li>Na Tela 3, ao escolher um valor pronto ou digitar outro valor, esse valor deve aparecer na Tela 4 e na Tela 5.</li>
   <li>Na Tela 4, apenas uma forma de pagamento pode estar selecionada por vez.</li>
   <li>Na Tela 6, a lista de movimentações (pode ser uma lista fixa no código) aparece em ordem decrescente de data, com créditos em verde e débitos em vermelho.</li>
+  <li>Um teste automatizado para cada critério de aceite definido nas issues das 6 telas.</li>
   <li>Projeto versionado no GitHub, com pelo menos um commit por tela.</li>
 </ul>
 
@@ -447,12 +458,13 @@ explicação fora dele:
 <tbody>
 <tr><td><span class="bg bg-i">I1</span></td><td>As telas programadas seguem a estrutura e a hierarquia visual dos wireframes de cada uma das 6 telas.</td></tr>
 <tr><td><span class="bg bg-i">I2</span></td><td>O projeto está organizado em camadas (models, views, controllers), mesmo que de forma simples.</td></tr>
+<tr><td><span class="bg bg-i">I3</span></td><td>Cada critério de aceite definido nas issues possui um teste automatizado correspondente.</td></tr>
 <tr><td><span class="bg bg-i">I4</span></td><td>A navegação entre as 6 telas funciona na ordem correta, e o valor escolhido chega até a tela de confirmação.</td></tr>
 </tbody>
 </table>
 </div>
 
-<div class="aviso">Os wireframes e os requisitos desta página são ilustrativos e foram criados para esta atividade — "CartãoVT" e "Joana Dark" são nomes fictícios e não representam nenhuma empresa, cartão ou pessoa real.</div>
+<div class="aviso">Os wireframes e os requisitos desta página são ilustrativos e foram criados para esta atividade — "CartãoVT", "Metropolitana Transportes" e "Joana Dark" são nomes fictícios e não representam nenhuma empresa, cartão ou pessoa real.</div>
 
 </main>
 <footer>Desenvolvedor Mobile — Senac Linhares · Instrutor: Welton Castoldi</footer>
