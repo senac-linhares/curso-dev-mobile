@@ -43,3 +43,6 @@ Dúvidas sobre o conteúdo das aulas ou sobre como acessar algum material: fale 
 <sub>Documentação técnica de manutenção deste repositório: [docs/publicar-novas-unidades.md](docs/publicar-novas-unidades.md)</sub>
 
 Links úteis: https://wallysondevs.github.io/flutter-book/#/tipos
+
+Atividade de banco de dados
+https://docs.google.com/document/d/1L5fNzysyteVjGWhXeh4GyrXDZI7v8CMkO1JzB5GYwIk/edit?usp=sharing
